@@ -33,19 +33,9 @@ To help students and working people concentrate by choosing music that suits the
 - Supports many Indian languages
 - Simple, one-page design
 
-## Screenshots
 
-### Home Page
-![Home dashboard](screenshots/dashboard.png)
 
-### Generated Mix
-![Generated mix](screenshots/output.png)
 
-### Music Recommendations
-![Focus queue](screenshots/queue.png)
-
-### Full Queue and Footer
-![Full queue and footer](screenshots/footer.png)
 
 ## Tools and Techniques
 
