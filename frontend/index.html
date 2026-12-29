@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#24163f">
+  <title>FocusFlow — Music tuned to your mind</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-mood="Calm">
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="background-grid" aria-hidden="true"></div>
+  <div class="background-orb orb-two" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="FocusFlow home">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="21" fill="currentColor"/>
+        <path d="M14 24c4-7 16-7 20 0-4 7-16 7-20 0Z" fill="#24163f"/>
+        <circle cx="24" cy="24" r="4" fill="#ffb84d"/>
+      </svg>
+      <span>Focus<span>Flow</span></span>
+    </a>
+    <div class="topbar-actions">
+      <span class="live-pill"><i></i> AI DJ online</span>
+      <button id="theme-toggle" class="icon-button" type="button" aria-label="Switch to light theme" title="Switch theme">
+        <span aria-hidden="true">☼</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <span class="eyebrow">Your personal focus radio</span>
+      <h1 id="page-title">Find your flow.<br><em>One song at a time.</em></h1>
+      <p>Tell your AI DJ how your mind feels. We’ll turn it into a soundtrack that keeps you moving.</p>
+
+      <div class="quick-moods" aria-label="Quick mood prompts">
+        <button type="button" data-prompt="I feel stressed and need to calm down">😌 Calm me</button>
+        <button type="button" data-prompt="I am tired and need gentle energy">⚡ Wake me up</button>
+        <button type="button" data-prompt="I feel overwhelmed and need to focus">🎯 Find focus</button>
+      </div>
+
+      <form id="mix-form" class="mix-form">
+        <label for="text">What’s on your mind?</label>
+        <textarea id="text" rows="3" placeholder="I have an exam tomorrow and I can't concentrate..."></textarea>
+
+        <div class="select-grid">
+          <label class="task-field">
+            <span>I'm working on</span>
+            <select id="task">
+              <option value="coding">💻 Coding</option>
+              <option value="reading">📖 Reading</option>
+              <option value="revising">📝 Revising</option>
+              <option value="writing">✍️ Writing</option>
+              <option value="designing">🎨 Designing</option>
+              <option value="studying">🎓 Studying</option>
+              <option value="planning">🗓️ Planning</option>
+              <option value="brainstorming">💡 Brainstorming</option>
+              <option value="meeting">🤝 Meetings</option>
+              <option value="other">✨ Something else</option>
+            </select>
+            <span id="task-tip" class="task-tip">Steady beats for long coding sessions.</span>
+          </label>
+          <label>
+            <span>Sound language</span>
+            <select id="language">
+              <option>English</option>
+              <option>Hindi</option>
+              <option>Punjabi</option>
+              <option>Bhojpuri</option>
+              <option value="Odia">Odia (ଓଡ଼ିଆ)</option>
+              <option>Assamese</option>
+              <option>Bengali</option>
+              <option>Marathi</option>
+              <option>Gujarati</option>
+              <option>Urdu</option>
+              <option>Nepali</option>
+              <option>Maithili</option>
+              <option>Rajasthani</option>
+              <option>Konkani</option>
+              <option>Sanskrit</option>
+              <option>Kannada</option>
+              <option>Telugu</option>
+              <option>Tamil</option>
+              <option>Malayalam</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="task-presets" aria-label="Popular work types">
+          <button type="button" data-task="coding">💻 Code</button>
+          <button type="button" data-task="reading">📖 Read</button>
+          <button type="button" data-task="revising">📝 Revise</button>
+          <button type="button" data-task="writing">✍️ Write</button>
+          <button type="button" data-task="brainstorming">💡 Brainstorm</button>
+        </div>
+
+        <div class="session-row">
+          <span>Session length</span>
+          <div class="session-options" aria-label="Session length">
+            <button type="button" data-duration="25" class="active">25 min</button>
+            <button type="button" data-duration="50">50 min</button>
+            <button type="button" data-duration="90">90 min</button>
+          </div>
+        </div>
+
+        <button id="go" class="primary-button" type="submit">
+          <span>Make my mix</span>
+          <b aria-hidden="true">→</b>
+        </button>
+        <p id="note" role="status" aria-live="polite">Your next focus session starts here.</p>
+      </form>
+    </section>
+
+    <section class="player-card" aria-labelledby="title">
+      <div class="player-topline">
+        <span>Now playing</span>
+        <span id="mood-badge" class="mood-badge">Calm</span>
+      </div>
+
+      <div id="record" class="record">
+        <div class="record-rings"></div>
+        <img id="art" alt="Album artwork">
+      </div>
+
+      <div class="track-copy">
+        <h2 id="title">Your record is waiting</h2>
+        <p id="track-detail">Make a mix to start listening</p>
+      </div>
+
+      <div class="focus-timer">
+        <div>
+          <span>Focus timer</span>
+          <strong id="timer-display">25:00</strong>
+        </div>
+        <div class="timer-actions">
+          <button id="timer-toggle" type="button" aria-label="Start focus timer">Start</button>
+          <button id="timer-reset" type="button" aria-label="Reset focus timer">↺</button>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="prev" class="control-button" type="button" aria-label="Previous song">↶</button>
+        <button id="play-toggle" class="play-button" type="button" aria-label="Play">▶</button>
+        <button id="skip" class="control-button" type="button" aria-label="Skip song">↷</button>
+      </div>
+      <audio id="player" controls></audio>
+
+      <div class="player-tools">
+        <button id="shuffle" type="button" aria-pressed="false" title="Shuffle queue">↝ Shuffle</button>
+        <button id="repeat" type="button" aria-pressed="false" title="Repeat current song">↻ Repeat</button>
+        <button id="favorite" type="button" aria-pressed="false" title="Save current song">♡ Save</button>
+      </div>
+
+      <div class="feedback-row">
+        <button id="like" class="feedback-button" type="button"><span>♡</span> Helps me focus</button>
+        <a id="store" target="_blank" rel="noopener" hidden>Open in Apple Music ↗</a>
+      </div>
+    </section>
+
+    <section class="queue-card" aria-labelledby="queue-title">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">Up next</span>
+          <h2 id="queue-title">Your focus queue</h2>
+        </div>
+        <div class="queue-actions">
+          <button id="saved-toggle" type="button" aria-pressed="false">♡ Saved <span id="saved-count">0</span></button>
+          <span id="queue-count" class="queue-count">0 tracks</span>
+        </div>
+      </div>
+      <ol id="queue">
+        <li class="empty-queue">Your personalized tracks will appear here.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <span class="footer-logo">F<span>F</span></span>
+      <div>
+        <strong>FocusFlow</strong>
+        <p>Your mood. Your language. Your perfect flow.</p>
+      </div>
+    </div>
+    <div class="footer-joke">
+      <span>FocusFlow wisdom</span>
+      <strong>Stay in the flow. Your other 47 tabs can wait.</strong>
+      <p>Warning: may cause sudden productivity.</p>
+    </div>
+    <div class="keyboard-hint">Shortcuts: <kbd>Space</kbd> play · <kbd>N</kbd> next · <kbd>←</kbd> <kbd>→</kbd> seek</div>
+    <div class="footer-center">
+      <span>AI-powered listening</span>
+      <span class="footer-dot"></span>
+      <span>19 languages</span>
+    </div>
+    <a href="#mix-form" class="footer-action">Create a mix <b>↗</b></a>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
