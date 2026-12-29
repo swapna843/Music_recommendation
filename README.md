@@ -35,14 +35,17 @@ To help students and working people concentrate by choosing music that suits the
 
 ## Screenshots
 
-### Home Dashboard
+### Home Page
 ![Home dashboard](screenshots/dashboard.png)
 
 ### Generated Mix
 ![Generated mix](screenshots/output.png)
 
-### Focus Queue
+### Music Recommendations
 ![Focus queue](screenshots/queue.png)
+
+### Full Queue and Footer
+![Full queue and footer](screenshots/footer.png)
 
 ## Tools and Techniques
 
@@ -52,18 +55,27 @@ To help students and working people concentrate by choosing music that suits the
 | Flask | Backend web server |
 | scikit-learn | Machine learning, for mood detection |
 | HTML, CSS, JavaScript | User interface in the browser |
+| SQLite | Local database (`focus.db`) |
 | Ollama (llama3.2) | Optional local LLM |
 
 ## Project Structure
 
 ```
-FocusFlow/
+focusflow-ai/
 ├── backend/
-│   └── app.py
+│   ├── app.py                 # Flask application (entry point)
+│   ├── llm.py                 # Optional LLM code
+│   └── ml.py                  # Machine learning code
+├── frontend/
+│   ├── focusflow-scene.svg    # Graphic
+│   ├── index.html             # Home page
+│   ├── script.js              # Page behaviour
+│   └── style.css              # Styling
 ├── screenshots/
 │   ├── dashboard.png
 │   ├── output.png
-│   └── queue.png
+│   ├── queue.png
+│   └── footer.png
 ├── .gitignore
 ├── README.md
 └── requirements.txt
